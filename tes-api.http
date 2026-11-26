@@ -135,3 +135,10 @@ Content-Type: application/json
 Authorization: Bearer {{tokenCustomer}}
 
 { "rating": "5" }
+
+
+### 22. Login admin password salah (harus 401, tercatat result failed)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{ "email": "admin@kantin.ac.id", "password": "salahbanget" }
