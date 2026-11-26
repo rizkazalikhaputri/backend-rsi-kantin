@@ -85,3 +85,21 @@ exports.me = async (req, res) => {
   }
   res.json({ status: 'success', data: result.recordset[0] });
 };
+
+
+
+exports.logout = async (req, res) => {
+  await writeAuditSafe({
+    userId: req.user.id,
+    action: 'LOGOUT',
+    targetTable: 'USERS',
+    targetId: req.user.id,
+    metadata: {
+      role: req.user.role,
+      ...getClientInfo(req),
+      result: 'success',
+    },
+  });
+
+  res.json({ status: 'success', message: 'Logout berhasil' });
+};
