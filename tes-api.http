@@ -123,7 +123,7 @@ DELETE http://localhost:3000/stalls/1
 Authorization: Bearer {{tokenOwner1}}
 
 ### 20. Customer tambah review (harus 201)
-POST http://localhost:3000/stalls/4/reviews
+POST http://localhost:3000/stalls/3/reviews
 Content-Type: application/json
 Authorization: Bearer {{tokenCustomer}}
 
@@ -146,4 +146,92 @@ Content-Type: application/json
 
 ### 23. Logout admin (harus 200, tercatat LOGOUT)
 POST http://localhost:3000/auth/logout
+Authorization: Bearer {{tokenAdmin}}
+
+
+### 24. Audit logs tanpa token (harus 401)
+GET http://localhost:3000/api/audit-logs
+
+### 25. Audit logs sebagai customer (harus 403)
+GET http://localhost:3000/api/audit-logs
+Authorization: Bearer {{tokenCustomer}}
+
+### 25b. Audit logs sebagai owner (harus 403)
+GET http://localhost:3000/api/audit-logs
+Authorization: Bearer {{tokenOwner1}}
+
+### 26. Audit logs sebagai admin (harus 200)
+GET http://localhost:3000/api/audit-logs
+Authorization: Bearer {{tokenAdmin}}
+
+
+### 27. Detail audit id 1004 (harus 200)
+GET http://localhost:3000/api/audit-logs/1004
+Authorization: Bearer {{tokenAdmin}}
+
+### 28. Detail audit id tidak ada (harus 404)
+GET http://localhost:3000/api/audit-logs/999999
+Authorization: Bearer {{tokenAdmin}}
+
+### 29. Detail audit id bukan angka (harus 400)
+GET http://localhost:3000/api/audit-logs/abc
+Authorization: Bearer {{tokenAdmin}}
+
+
+### 30. Filter targetId=1 (semua baris harus targetId 1)
+GET http://localhost:3000/api/audit-logs?targetId=1
+Authorization: Bearer {{tokenAdmin}}
+
+### 31. Filter userId=1 (semua baris harus userId 1)
+GET http://localhost:3000/api/audit-logs?userId=1
+Authorization: Bearer {{tokenAdmin}}
+
+### 32. Pagination pageSize=2 halaman 1 (items 2 baris, pagination terisi)
+GET http://localhost:3000/api/audit-logs?page=1&pageSize=2
+Authorization: Bearer {{tokenAdmin}}
+
+### 33. page=0 (harus 400)
+GET http://localhost:3000/api/audit-logs?page=0
+Authorization: Bearer {{tokenAdmin}}
+
+### 34. Detail audit id 1010 (cek createdAt sudah UTC)
+GET http://localhost:3000/api/audit-logs/1010
+Authorization: Bearer {{tokenAdmin}}
+
+### 35. Detail audit LOGOUT
+GET http://localhost:3000/api/audit-logs/1012
+Authorization: Bearer {{tokenAdmin}}
+
+### 36. from > to (harus 400)
+GET http://localhost:3000/api/audit-logs?from=2026-11-30&to=2026-11-01
+Authorization: Bearer {{tokenAdmin}}
+
+### 37. Parameter tidak dikenal (harus 400)
+GET http://localhost:3000/api/audit-logs?foo=1
+Authorization: Bearer {{tokenAdmin}}
+
+### 38. pageSize=101 (harus 400)
+GET http://localhost:3000/api/audit-logs?pageSize=101
+Authorization: Bearer {{tokenAdmin}}
+
+### 39. Tanggal tidak ada di kalender (harus 400)
+GET http://localhost:3000/api/audit-logs?from=2026-02-30
+Authorization: Bearer {{tokenAdmin}}
+
+### 40. Filter + pagination
+GET http://localhost:3000/api/audit-logs?targetId=1&pageSize=5
+Authorization: Bearer {{tokenAdmin}}
+
+### 41. Owner tambah menu (harus 201, tercatat CREATE_MENU)
+POST http://localhost:3000/api/menu-items
+Content-Type: application/json
+Authorization: Bearer {{tokenOwner1}}
+
+{ "name": "Es Jeruk Uji", "price": 5000, "stall_id": 1, "description": "Teh dingin", "is_available": true }
+### 32. Filter userId=0 (harus 400)
+GET http://localhost:3000/api/audit-logs?userId=0
+Authorization: Bearer {{tokenAdmin}}
+
+### 33. Parameter tidak dikenal (harus 400)
+GET http://localhost:3000/api/audit-logs?foo=bar
 Authorization: Bearer {{tokenAdmin}}

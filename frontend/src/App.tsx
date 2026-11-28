@@ -6,6 +6,7 @@ import StallDetailPage from './pages/StallDetailPage';
 import StallFormPage from './pages/StallFormPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import AuditLogPage from './pages/AuditLogPage';
 
 export default function App() {
   return (
@@ -26,6 +27,10 @@ export default function App() {
             element={<ProtectedRoute roles={['admin', 'owner']}><StallFormPage /></ProtectedRoute>}
           />
           <Route path="*" element={<h1>404 – Halaman tidak ditemukan</h1>} />
+          <Route
+            path="/audit-logs"
+            element={<ProtectedRoute roles={['admin']}><AuditLogPage /></ProtectedRoute>}
+          />
         </Routes>
       </main>
     </>
